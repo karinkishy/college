@@ -1143,3 +1143,69 @@ public class Helper
 }
 
 
+public abstract class Doctor
+{
+    public int staj;
+    public string name;
+    public abstract string Specialization { get; }
+
+    public virtual void Reception()
+    {
+        Console.WriteLine(" ");
+    }
+}
+
+public class NeuroSurgeon : Doctor
+{
+    public override string Specialization
+    {
+        get { return "Нейрохиррург"; }
+    }
+    public override void Reception()
+    {
+        Console.WriteLine("Невролог проводит проверку нервной системы");
+    }
+}
+
+public class Therapist : Doctor
+{
+    public override string Specialization
+    {
+        get { return "Терапевт"; }
+    }
+}
+
+public class Cardiologist : Doctor
+{
+
+    public override string Specialization
+    {
+        get { return "Кардиолог"; }
+    }
+}
+public class Dantist : Doctor
+{
+    public override string Specialization
+    {
+        get { return "Дантист"; }
+    }
+}
+
+public class Patient
+{
+    public string Name;
+    public int Age;
+    public string Diagnosis;
+
+    public void ShowPatinentInfo()
+    {
+        Console.WriteLine("Имя: " + Name);
+        Console.WriteLine("Возраст: " +Age);
+        Console.WriteLine("Диагноз: " +Diagnosis);
+    }
+}
+
+public class Appointment
+{
+    Patient.ShowPati
+}

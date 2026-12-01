@@ -1,0 +1,3 @@
+@model Reader
+@{ ViewData["Title"] = "Добавить читателя"; }
+<div class="form-card"><p class="eyebrow">Новый читатель</p><h1>Зарегистрировать читателя</h1><form method="post"><label>Имя<input asp-for="FirstName" /></label><span asp-validation-for="FirstName"></span><label>Фамилия<input asp-for="LastName" /></label><label>Телефон<input asp-for="Phone" /></label><div class="actions"><button class="button">Сохранить</button><a asp-action="Index">Отмена</a></div></form></div>

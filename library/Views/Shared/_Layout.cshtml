@@ -1,0 +1,3 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>@ViewData["Title"] — Библиотека</title><link rel="stylesheet" href="~/css/site.css" /></head><body>
+<header><a class="brand" asp-controller="Home" asp-action="Index">БИБЛИОТЕКА</a><nav><a asp-controller="Books" asp-action="Index">Книги</a><a asp-controller="Readers" asp-action="Index">Читатели</a><a asp-controller="Home" asp-action="Index">Статистика</a></nav></header>
+<main>@if (TempData["Message"] is string message) { <div class="notice">@message</div> } @RenderBody()</main><footer>Библиотека знаний · ASP.NET Core MVC + SQLite</footer></body></html>

@@ -1,0 +1,3 @@
+@model Book
+@{ ViewData["Title"] = "Добавить книгу"; }
+<div class="form-card"><p class="eyebrow">Новая запись</p><h1>Добавить книгу</h1><form method="post"><label>Название<input asp-for="Title" /></label><span asp-validation-for="Title"></span><label>Автор<input asp-for="Author" /></label><span asp-validation-for="Author"></span><label>Год издания<input asp-for="Year" type="number" min="1" max="9999" /></label><span asp-validation-for="Year"></span><div class="actions"><button class="button">Сохранить</button><a asp-action="Index">Отмена</a></div></form></div>

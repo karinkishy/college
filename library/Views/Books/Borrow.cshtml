@@ -1,0 +1,3 @@
+@model BorrowViewModel
+@{ ViewData["Title"] = "Выдать книгу"; }
+<div class="form-card"><p class="eyebrow">Выдача книги</p><h1>@Model.Book?.Title</h1><p class="muted">@Model.Book?.Author · @Model.Book?.Year</p>@if (!Model.Readers.Any()) { <p>Сначала зарегистрируйте читателя.</p><a class="button" asp-controller="Readers" asp-action="Create">Добавить читателя</a> } else { <form method="post"><input asp-for="BookId" type="hidden" /><label>Читатель<select asp-for="ReaderId">@foreach(var reader in Model.Readers) { <option value="@reader.Id">@reader.FullName</option> }</select></label><div class="actions"><button class="button">Оформить выдачу</button><a asp-action="Index">Отмена</a></div></form> }</div>

@@ -1,0 +1,3 @@
+@model List<Reader>
+@{ ViewData["Title"] = "Читатели"; }
+<div class="page-heading"><div><p class="eyebrow">База читателей</p><h1>Читатели</h1></div><a class="button" asp-action="Create">+ Добавить читателя</a></div><div class="panel">@if (!Model.Any()) { <p class="muted">Зарегистрированных читателей пока нет.</p> } else { <table><thead><tr><th>Имя</th><th>Телефон</th></tr></thead><tbody>@foreach(var reader in Model) { <tr><td><strong>@reader.FullName</strong></td><td>@(reader.Phone ?? "—")</td></tr> }</tbody></table> }</div>

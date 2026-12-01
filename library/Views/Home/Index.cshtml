@@ -1,0 +1,5 @@
+@model DashboardViewModel
+@{ ViewData["Title"] = "Главная"; }
+<section class="hero"><p class="eyebrow">Управление библиотекой</p><h1>Все книги — под контролем.</h1><p>Добавляйте книги, регистрируйте читателей и оформляйте выдачу в одном месте.</p><a class="button" asp-controller="Books" asp-action="Create">Добавить книгу</a></section>
+<section class="stats"><article><b>@Model.TotalBooks</b><span>Всего книг</span></article><article><b>@Model.AvailableBooks</b><span>Доступно</span></article><article><b>@Model.BorrowedBooks</b><span>Выдано</span></article><article><b>@Model.ReadersCount</b><span>Читателей</span></article></section>
+<section class="panel"><div class="section-title"><h2>Последние добавления</h2><a asp-controller="Books" asp-action="Index">Все книги →</a></div>@if (!Model.RecentBooks.Any()) { <p class="muted">Добавьте первую книгу, чтобы начать работу.</p> } else { <ul class="simple-list">@foreach(var book in Model.RecentBooks) { <li><strong>@book.Title</strong><span>@book.Author · @book.Year</span></li> }</ul> }</section>
